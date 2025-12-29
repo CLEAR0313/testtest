@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>2026年 恋みくじ</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: "Hiragino Mincho ProN", "Yu Mincho", serif;
+  color: #fff;
+  text-align: center;
+  background:
+    radial-gradient(circle at top, rgba(255,215,0,0.35), transparent 60%),
+    linear-gradient(#8b0000, #3a0000);
+}
+
+.container {
+  max-width: 420px;
+  margin: auto;
+  padding: 24px 18px 40px;
+}
+
+/* ===== テキスト ===== */
+.year { font-size: 18px; margin-bottom: 6px; }
+.title { font-size: 26px; font-weight: bold; }
+.subtitle { font-size: 16px; color: #ffd700; margin-bottom: 18px; }
+
+.description {
+  font-size: 14px;
+  line-height: 1.8;
+  margin-bottom: 22px;
+}
+
+/* ===== プレゼント ===== */
+.present-box {
+  background: rgba(255,255,255,0.12);
+  border: 1px solid rgba(255,215,0,0.6);
+  border-radius: 14px;
+  padding: 14px;
+  margin-bottom: 26px;
+}
+
+.present-title { color: #ffd700; margin-bottom: 8px; font-size: 15px; }
+.present-list { font-size: 13px; line-height: 1.7; }
+
+/* ===== ボタン ===== */
+.draw-btn {
+  background: linear-gradient(#ffd700, #ff9f00);
+  color: #5a0000;
+  border: none;
+  border-radius: 40px;
+  padding: 16px 46px;
+  font-size: 18px;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 0 8px 18px rgba(0,0,0,0.45);
+}
+
+/* ===== おみくじ演出 ===== */
+.omikuji-area {
+  margin-top: 30px;
+  height: 240px;
+  display: none;
+  justify-content: center;
+  align-items: center;
+}
+
+.omikuji {
+  width: 120px;
+  height: 160px;
+  background: #fff7e8;
+  border: 4px solid #c40000;
+  border-radius: 8px;
+  box-shadow: 0 10px 18px rgba(0,0,0,0.35);
+  position: relative;
+  animation: shuffle 0.6s ease-in-out infinite;
+}
+
+/* シャッフル */
+@keyframes shuffle {
+  0% { transform: rotate(0deg); }
+  25% { transform: rotate(4deg); }
+  50% { transform: rotate(-4deg); }
+  75% { transform: rotate(3deg); }
+  100% { transform: rotate(0deg); }
+}
+
+/* 開封 */
+.omikuji.open {
+  animation: open 0.8s ease forwards;
+}
+
+@keyframes open {
+  from { height: 160px; }
+  to { height: 220px; }
+}
+
+/* 光エフェクト */
+.omikuji::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle, rgba(255,215,0,0.6), transparent 60%);
+  opacity: 0;
+}
+
+.omikuji.open::after {
+  animation: glow 0.8s ease forwards;
+}
+
+@keyframes glow {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+  <div id="before">
+    <div class="year">2026年</div>
+    <div class="title">クリアであなたの運勢を占おう！</div>
+    <div class="subtitle">恋みくじ編</div>
+
+    <div class="description">
+      あなたの2026年の恋愛はどうなる？<br>
+      出会いの時期・思いを寄せる相手や運命の人…<br>
+      気になるあなたの恋愛運を引いて確かめよう！
+    </div>
+
+    <div class="present-box">
+      <div class="present-title">プレゼント内容はこちら▼</div>
+      <div class="present-list">
+        大吉の方：200ptプレゼント🎁<br>
+        中吉の方：100ptプレゼント🎁<br>
+        小吉の方：50ptプレゼント🎁<br>
+        　吉の方：10ptプレゼント🎁
+      </div>
+    </div>
+
+    <button class="draw-btn" onclick="startOmikuji()">おみくじを引く</button>
+  </div>
+
+  <!-- おみくじ演出 -->
+  <div id="omikujiArea" class="omikuji-area">
+    <div id="omikuji" class="omikuji"></div>
+  </div>
+
+</div>
+
+<script>
+function startOmikuji() {
+  document.getElementById("before").style.display = "none";
+  document.getElementById("omikujiArea").style.display = "flex";
+
+  const omikuji = document.getElementById("omikuji");
+
+  // シャッフル → 開封
+  setTimeout(() => {
+    omikuji.classList.add("open");
+  }, 1200);
+
+  // ※ここで結果画面へ遷移・表示を接続可能
+}
+</script>
+
+</body>
+</html>
